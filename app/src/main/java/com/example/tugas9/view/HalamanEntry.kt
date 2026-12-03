@@ -8,7 +8,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -42,13 +41,10 @@ fun EntrySiswaScreen(
     )
 ) {
     val coroutineScope = rememberCoroutineScope()
-    val scrollBehavior =
-        TopAppBarDefaults.enterAlwaysScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
     Scaffold(
-        modifier = modifier.nestedScroll(
-            scrollBehavior.nestedScrollConnection
-        ),
+        modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             SiswaTopAppBar(
                 title = stringResource(DestinasiEntry.titleRes),
@@ -83,11 +79,9 @@ fun EntrySiswaBody(
     modifier: Modifier = Modifier
 ) {
     Column(
+        modifier = modifier.padding(dimensionResource(R.dimen.padding_medium)),
         verticalArrangement = Arrangement.spacedBy(
             dimensionResource(R.dimen.padding_large)
-        ),
-        modifier = modifier.padding(
-            dimensionResource(R.dimen.padding_medium)
         )
     ) {
         FormTambahSiswa(
@@ -102,7 +96,7 @@ fun EntrySiswaBody(
             shape = MaterialTheme.shapes.small,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(stringResource(R.string.btn_submit))
+            Text(text = stringResource(R.string.btn_submit))
         }
     }
 }
@@ -122,12 +116,8 @@ fun FormTambahSiswa(
     ) {
         OutlinedTextField(
             value = detailSiswa.nama,
-            onValueChange = {
-                onValueChange(detailSiswa.copy(nama = it))
-            },
-            label = {
-                Text(stringResource(R.string.nama))
-            },
+            onValueChange = { onValueChange(detailSiswa.copy(nama = it)) },
+            label = { Text(text = stringResource(R.string.nama)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
@@ -135,12 +125,8 @@ fun FormTambahSiswa(
 
         OutlinedTextField(
             value = detailSiswa.alamat,
-            onValueChange = {
-                onValueChange(detailSiswa.copy(alamat = it))
-            },
-            label = {
-                Text(stringResource(R.string.alamat))
-            },
+            onValueChange = { onValueChange(detailSiswa.copy(alamat = it)) },
+            label = { Text(text = stringResource(R.string.alamat)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
@@ -148,15 +134,9 @@ fun FormTambahSiswa(
 
         OutlinedTextField(
             value = detailSiswa.telpon,
-            onValueChange = {
-                onValueChange(detailSiswa.copy(telpon = it))
-            },
-            keyboardOptions = KeyboardOptions(
-                keyboardType = KeyboardType.Number
-            ),
-            label = {
-                Text(stringResource(R.string.telpon))
-            },
+            onValueChange = { onValueChange(detailSiswa.copy(telpon = it)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+            label = { Text(text = stringResource(R.string.telpon)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
@@ -166,23 +146,16 @@ fun FormTambahSiswa(
             Text(
                 text = stringResource(R.string.required_field),
                 modifier = Modifier.padding(
-                    start = dimensionResource(
-                        R.dimen.padding_medium
-                    )
+                    start = dimensionResource(R.dimen.padding_medium)
                 )
             )
         }
 
         HorizontalDivider(
+            thickness = dimensionResource(R.dimen.padding_small),
             modifier = Modifier.padding(
-                bottom = dimensionResource(
-                    R.dimen.padding_medium
-                )
-            ),
-            thickness = dimensionResource(
-                R.dimen.padding_small
-            ),
-            color = DividerDefaults.color
+                bottom = dimensionResource(R.dimen.padding_medium)
+            )
         )
     }
 }
