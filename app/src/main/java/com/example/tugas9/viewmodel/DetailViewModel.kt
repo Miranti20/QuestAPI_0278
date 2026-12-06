@@ -1,6 +1,5 @@
 package com.example.tugas9.viewmodel
 
-import android.annotation.SuppressLint
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -10,8 +9,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.tugas9.modeldata.DataSiswa
 import com.example.tugas9.repositori.RepositoryDataSiswa
 import com.example.tugas9.uicontroller.route.DestinasiDetail
-import kotlinx.coroutines.launch
 import java.io.IOException
+import kotlinx.coroutines.launch
 import retrofit2.HttpException
 import retrofit2.Response
 
@@ -26,7 +25,10 @@ class DetailViewModel(
     private val repositoryDataSiswa: RepositoryDataSiswa
 ) : ViewModel() {
 
-    private val idSiswa: Int = checkNotNull(savedStateHandle.get<String>(DestinasiDetail.itemIdArg)).toInt()
+    private val idSiswa: Int = checkNotNull(
+        savedStateHandle.get<Int>(DestinasiDetail.itemIdArg)
+    )
+
     var statusUIDetail: StatusUIDetail by mutableStateOf(StatusUIDetail.Loading)
         private set
 
@@ -38,7 +40,9 @@ class DetailViewModel(
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
-                StatusUIDetail.Success(satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa))
+                StatusUIDetail.Success(
+                    satusiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                )
             } catch (e: IOException) {
                 StatusUIDetail.Error
             } catch (e: HttpException) {
@@ -47,14 +51,13 @@ class DetailViewModel(
         }
     }
 
-    @SuppressLint("SuspiciousIndentation")
     suspend fun hapusSatuSiswa() {
         val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
 
         if (resp.isSuccessful) {
             println("Sukses Hapus Data : ${resp.message()}")
         } else {
-            println("Gagal Hapus Data : ${resp.errorBody()}")
+            println("Gagal Hapus Data : ${resp.errorBody()?.string()}")
         }
     }
 }
