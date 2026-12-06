@@ -7,7 +7,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.tugas9.repositori.RepositoryDataSiswa
-import com.example.tugas9.uicontroller.route.DestinasiDetail
+import com.example.tugas9.uicontroller.route.DestinasiEdit
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
@@ -20,7 +20,7 @@ class EditViewModel(
         private set
 
     private val idSiswa: Int = checkNotNull(
-        savedStateHandle.get<Int>(DestinasiDetail.itemIdArg)
+        savedStateHandle.get<Int>(DestinasiEdit.itemIdArg)
     )
 
     init {
@@ -50,11 +50,10 @@ class EditViewModel(
 
     suspend fun editSatuSiswa() {
         if (validasiInput()) {
-            val call: Response<Void> =
-                repositoryDataSiswa.editSatuSiswa(
-                    idSiswa,
-                    uiStateSiswa.detailSiswa.toDataSiswa()
-                )
+            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
+                idSiswa,
+                uiStateSiswa.detailSiswa.toDataSiswa()
+            )
 
             if (call.isSuccessful) {
                 println("Update Sukses: ${call.message()}")
